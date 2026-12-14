@@ -4,178 +4,517 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calendario Tanzillo Family</title>
-  <meta name="theme-color" content="#2563eb" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='63' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563eb'/%3E%3Ctext x='90' y='112' font-family='Arial,sans-serif' font-size='76' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ctext x='90' y='113' font-family='Arial,sans-serif' font-size='76' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
   <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
     .wrap {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 54px;
     }
+
     header {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
       color: #fff;
-      padding: 20px;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+      padding: 24px 22px;
+      border-radius: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 32px -10px rgba(30, 58, 138, 0.35);
+      position: relative;
+      overflow: hidden;
     }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
     header h1 {
       margin: 0 0 6px;
-      font-size: 1.5rem;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
+
     header p {
       margin: 0;
-      opacity: 0.92;
-      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
     }
+
     .top-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 18px;
     }
+
     button, .btn {
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 16px;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       text-decoration: none;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
+
     button:active, .btn:active { transform: scale(0.98); }
-    .btn-primary { background: #16a34a; color: #fff; }
-    .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-wa { background: #15803d; color: #fff; font-size: 0.9rem; padding: 9px 12px; }
-    .btn-soft { background: #e2e8f0; color: #0f172a; font-size: 0.9rem; padding: 9px 12px; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; font-size: 0.85rem; padding: 8px 10px; }
+
+    .btn-primary {
+      background: #22c55e;
+      color: #052e16;
+      box-shadow: 0 8px 18px -6px rgba(34, 197, 94, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+    }
+
+    .btn-soft:hover { background: #e2e8f0; }
+
+    .btn-edit {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+    }
+
+    .btn-edit:hover { background: #dbeafe; }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      border-radius: 11px;
+    }
 
     .card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
+
     .hidden { display: none !important; }
 
-    .field { margin-bottom: 14px; }
-    label {
+    /* Griglia calendario mensile */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cal-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      text-transform: capitalize;
+      margin: 0;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-nav-btn {
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day {
+      min-height: 58px;
+      border-radius: 14px;
+      border: 1px solid #edf2f7;
+      background: #fafbff;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      position: relative;
+    }
+
+    .cal-day:hover:not(.empty) {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today .day-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .cal-day.selected {
+      background: #dbeafe;
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .day-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 44px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .selected-day-panel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .selected-day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .selected-day-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Form e filtri */
+    .field { margin-bottom: 15px; }
+
+    label.field-label {
       display: block;
       font-weight: 700;
       margin-bottom: 6px;
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
-    input, select, textarea {
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="search"],
+    select,
+    textarea {
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 1rem;
       font-family: inherit;
       background: #fff;
+      color: var(--text);
     }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #2563eb;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fdf4ff;
+      border: 1.5px solid #f0abfc;
+      padding: 13px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #9333ea;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-title { font-weight: 700; color: #6b21a8; font-size: 0.98rem; }
+    .check-desc { font-size: 0.85rem; color: #7e22ce; margin-top: 2px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .pill-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
     }
 
     .toolbar {
       display: flex;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .toolbar input {
-      flex: 1 1 200px;
+
+    .toolbar input { flex: 1 1 220px; }
+    .toolbar select { flex: 0 1 210px; }
+
+    .status-msg {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .event-item {
-      background: #fff;
-      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 7px solid #2563eb;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
-      border-left: 6px solid #2563eb;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow);
     }
+
     .event-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
+
+    .badge-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
     .badge {
-      display: inline-block;
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
       border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+
+    .badge-recurring { background: #fae8ff; color: #86198f; }
+    .badge-now { background: #dcfce7; color: #166534; }
+    .badge-soon { background: #fef3c7; color: #92400e; }
+    .badge-past { background: #f1f5f9; color: #64748b; }
+
+    .event-title { font-size: 1.18rem; font-weight: 800; margin: 4px 0 6px; }
+    .event-meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+
+    .milestone-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #fff1f2;
+      color: #be123c;
+      font-weight: 700;
       font-size: 0.85rem;
-      font-weight: 700;
-      background: #dbeafe;
-      color: #1d4ed8;
     }
-    .badge-now { background: #dcfce7; color: #15803d; }
-    .badge-soon { background: #fef3c7; color: #b45309; }
-    .event-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 4px 0;
-    }
-    .event-meta {
-      color: #475569;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
+
     .event-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
     }
-    .status-msg {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #eff6ff;
-      color: #1e40af;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
-    .guide-box ol {
-      padding-left: 20px;
-      margin: 8px 0 0;
-    }
+
+    .guide-box ol { padding-left: 20px; margin: 8px 0 0; }
     .guide-box li { margin-bottom: 8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
+      <div class="header-tag">Famiglia Tanzillo · Calendario condiviso</div>
       <h1>Calendario Tanzillo Family</h1>
-      <p>Tutte le date importanti della famiglia in un unico posto, sempre aggiornate.</p>
+      <p>Sfoglia il calendario mensile, tocca un giorno per vedere i dettagli o aggiungi compleanni ed eventi.</p>
       <div class="top-actions">
-        <button id="btnToggleForm" class="btn-primary">+ Aggiungi una data</button>
-        <button id="btnShareApp" class="btn-light">Invia Link su WhatsApp</button>
+        <button id="btnToggleForm" class="btn-primary">+ Aggiungi data o compleanno</button>
+        <button id="btnToggleCalendar" class="btn-light">Calendario mensile</button>
+        <button id="btnShareApp" class="btn-light">Invia su WhatsApp</button>
         <button id="btnToggleGuide" class="btn-light">Salva su Telefono</button>
       </div>
     </header>
 
     <section id="guideCard" class="card guide-box hidden">
-      <h2 style="margin-top:0; font-size:1.15rem;">Come mettere l'icona sul telefono</h2>
+      <h2 style="margin-top:0; font-size:1.15rem;">Come mettere l'icona sulla schermata Home</h2>
       <p><strong>Su iPhone (Safari):</strong></p>
       <ol>
         <li>Apri questo link in <strong>Safari</strong>.</li>
@@ -190,57 +529,119 @@
     </section>
 
     <section id="formCard" class="card hidden">
-      <h2 style="margin-top:0; font-size:1.2rem;">Nuovo evento di famiglia</h2>
+      <h2 id="formHeading" style="margin-top:0; font-size:1.25rem;">Nuovo evento o compleanno</h2>
       <form id="eventForm">
         <div class="field">
-          <label for="title">1. Cosa succede? *</label>
+          <label class="field-label" for="title">1. Cosa si festeggia o cosa succede? *</label>
           <input id="title" type="text" required placeholder="Es. Compleanno Nonna, Pranzo in famiglia..." />
         </div>
+
         <div class="field">
-          <label for="date">2. Quando? (Data) *</label>
-          <input id="date" type="date" required />
-        </div>
-        <div class="field">
-          <label for="time">3. A che ora? (facoltativo)</label>
-          <input id="time" type="time" />
-        </div>
-        <div class="field">
-          <label for="category">4. Che tipo di evento è?</label>
+          <label class="field-label" for="category">2. Che tipo di data è?</label>
           <select id="category">
             <option value="Compleanno">Compleanno</option>
             <option value="Ricorrenza">Ricorrenza</option>
+            <option value="Pranzo / Cena">Pranzo / Cena</option>
             <option value="Visita Medica">Visita Medica</option>
             <option value="Viaggio / Gita">Viaggio / Gita</option>
-            <option value="Pranzo / Cena">Pranzo / Cena</option>
             <option value="Altro">Altro</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="author">5. Chi lo aggiunge?</label>
+          <label class="field-label" for="date">3. Giorno e mese (e anno, se vuoi) *</label>
+          <input id="date" type="date" required />
+          <div class="hint">
+            Se inserisci un anno di nascita per un compleanno, verrà calcolata l'età del prossimo compleanno.
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-row" for="recurring">
+            <input id="recurring" type="checkbox" checked />
+            <div>
+              <div class="check-title">Si ripete ogni anno</div>
+              <div class="check-desc">Perfetto per compleanni e anniversari: appare ogni anno nel giorno corrispondente.</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="time">4. A che ora? (facoltativo)</label>
+          <input id="time" type="time" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="author">5. Chi lo ha aggiunto?</label>
           <input id="author" type="text" placeholder="Es. Alessandra, Mamma, Papà..." />
         </div>
+
         <div class="field">
-          <label for="notes">6. Note o dettagli (facoltativo)</label>
-          <textarea id="notes" rows="2" placeholder="Es. Portare la torta, appuntamento alle 10..."></textarea>
+          <label class="field-label" for="notes">6. Note o dettagli (facoltativo)</label>
+          <textarea id="notes" rows="2" placeholder="Es. Portare la torta, orario di ritrovo..."></textarea>
         </div>
+
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="submit" class="btn-primary">Salva evento</button>
+          <button id="btnSubmitForm" type="submit" class="btn-primary">Salva nel calendario</button>
           <button type="button" id="btnCancelForm" class="btn-soft">Annulla</button>
         </div>
       </form>
     </section>
 
-    <div id="statusBox" class="status-msg">Connessione al calendario di famiglia in corso...</div>
+    <div id="statusBox" class="status-msg">Sincronizzazione con il calendario di famiglia in corso...</div>
+
+    <!-- Calendario mensile interattivo -->
+    <section id="calendarSection" class="card">
+      <div class="cal-header">
+        <h2 id="calMonthLabel" class="cal-title">Mese</h2>
+        <div class="cal-nav">
+          <button type="button" id="btnPrevMonth" class="cal-nav-btn" aria-label="Mese precedente">◀</button>
+          <button type="button" id="btnTodayMonth" class="cal-nav-btn">Oggi</button>
+          <button type="button" id="btnNextMonth" class="cal-nav-btn" aria-label="Mese successivo">▶</button>
+        </div>
+      </div>
+
+      <div class="cal-weekdays">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mer</div>
+        <div>Gio</div>
+        <div>Ven</div>
+        <div>Sab</div>
+        <div>Dom</div>
+      </div>
+
+      <div id="calGrid" class="cal-grid"></div>
+
+      <div class="selected-day-panel">
+        <div class="selected-day-top">
+          <h3 id="selectedDayTitle" class="selected-day-title">Seleziona un giorno</h3>
+          <button type="button" id="btnAddOnSelectedDay" class="btn-soft">+ Aggiungi in questo giorno</button>
+        </div>
+        <div id="selectedDayEvents"></div>
+      </div>
+    </section>
+
+    <!-- Lista completa filtri -->
+    <div class="section-heading">
+      <h2>Tutti gli appuntamenti in ordine</h2>
+    </div>
+
+    <div class="quick-pills">
+      <button type="button" class="pill-btn active" data-quick="ALL">Tutti</button>
+      <button type="button" class="pill-btn" data-quick="BIRTHDAYS">🎂 Compleanni</button>
+      <button type="button" class="pill-btn" data-quick="UPCOMING_30">⏳ Prossimi 30 giorni</button>
+    </div>
 
     <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Cerca un evento o un nome..." />
-      <select id="filterCategory" style="max-width:210px;">
+      <input id="searchInput" type="search" placeholder="Cerca nome, compleanno o nota..." />
+      <select id="filterCategory">
         <option value="ALL">Tutte le categorie</option>
         <option value="Compleanno">Compleanno</option>
         <option value="Ricorrenza">Ricorrenza</option>
+        <option value="Pranzo / Cena">Pranzo / Cena</option>
         <option value="Visita Medica">Visita Medica</option>
         <option value="Viaggio / Gita">Viaggio / Gita</option>
-        <option value="Pranzo / Cena">Pranzo / Cena</option>
         <option value="Altro">Altro</option>
       </select>
     </div>
@@ -251,7 +652,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -269,81 +670,268 @@
     const eventsCol = collection(db, "events");
 
     const categoryColors = {
-      "Compleanno": "#e11d48",
+      "Compleanno": "#db2777",
       "Ricorrenza": "#9333ea",
+      "Pranzo / Cena": "#d97706",
       "Visita Medica": "#0284c7",
       "Viaggio / Gita": "#0d9488",
-      "Pranzo / Cena": "#d97706",
       "Altro": "#475569"
     };
 
     let allEvents = [];
+    let quickFilter = "ALL";
+    let editingEventId = null;
+
+    const nowDate = new Date();
+    nowDate.setHours(0, 0, 0, 0);
+    let viewYear = nowDate.getFullYear();
+    let viewMonth = nowDate.getMonth();
+    let selectedDateStr = toIsoDate(nowDate);
 
     const statusBox = document.getElementById("statusBox");
     const eventsList = document.getElementById("eventsList");
     const formCard = document.getElementById("formCard");
+    const formHeading = document.getElementById("formHeading");
+    const btnSubmitForm = document.getElementById("btnSubmitForm");
     const guideCard = document.getElementById("guideCard");
+    const calendarSection = document.getElementById("calendarSection");
+    const calMonthLabel = document.getElementById("calMonthLabel");
+    const calGrid = document.getElementById("calGrid");
+    const selectedDayTitle = document.getElementById("selectedDayTitle");
+    const selectedDayEvents = document.getElementById("selectedDayEvents");
     const eventForm = document.getElementById("eventForm");
+    const titleInput = document.getElementById("title");
+    const categorySelect = document.getElementById("category");
+    const dateInput = document.getElementById("date");
+    const recurringCheckbox = document.getElementById("recurring");
+    const timeInput = document.getElementById("time");
+    const authorInput = document.getElementById("author");
+    const notesInput = document.getElementById("notes");
     const searchInput = document.getElementById("searchInput");
     const filterCategory = document.getElementById("filterCategory");
 
-    document.getElementById("btnToggleForm").addEventListener("click", () => {
-      formCard.classList.toggle("hidden");
-      if (!formCard.classList.contains("hidden")) {
-        document.getElementById("title").focus();
+    function toIsoDate(d) {
+      const yy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function parseIsoLocal(isoStr) {
+      const [y, m, d] = (isoStr || "").split("-").map(Number);
+      const dt = new Date(y || 2000, (m || 1) - 1, d || 1);
+      dt.setHours(0, 0, 0, 0);
+      return dt;
+    }
+
+    function formatItalianDate(isoStr) {
+      const [y, m, d] = (isoStr || "").split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function openCreateForm(presetDateStr) {
+      editingEventId = null;
+      formHeading.textContent = "Nuovo evento o compleanno";
+      btnSubmitForm.textContent = "Salva nel calendario";
+      eventForm.reset();
+      recurringCheckbox.checked = true;
+      dateInput.value = presetDateStr || selectedDateStr;
+      formCard.classList.remove("hidden");
+      formCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      titleInput.focus();
+    }
+
+    function openEditForm(ev) {
+      editingEventId = ev.id;
+      formHeading.textContent = "Modifica evento o compleanno";
+      btnSubmitForm.textContent = "Salva modifiche";
+      titleInput.value = ev.title || "";
+      categorySelect.value = ev.category || "Altro";
+      dateInput.value = ev.date || "";
+      recurringCheckbox.checked = Boolean(ev.recurring);
+      timeInput.value = ev.time || "";
+      authorInput.value = ev.author || "";
+      notesInput.value = ev.notes || "";
+      formCard.classList.remove("hidden");
+      formCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      titleInput.focus();
+    }
+
+    function closeAndResetForm() {
+      editingEventId = null;
+      formHeading.textContent = "Nuovo evento o compleanno";
+      btnSubmitForm.textContent = "Salva nel calendario";
+      eventForm.reset();
+      recurringCheckbox.checked = true;
+      formCard.classList.add("hidden");
+    }
+
+    categorySelect.addEventListener("change", () => {
+      if (!editingEventId && (categorySelect.value === "Compleanno" || categorySelect.value === "Ricorrenza")) {
+        recurringCheckbox.checked = true;
       }
     });
 
-    document.getElementById("btnCancelForm").addEventListener("click", () => {
-      eventForm.reset();
-      formCard.classList.add("hidden");
+    document.getElementById("btnToggleForm").addEventListener("click", () => {
+      if (!formCard.classList.contains("hidden") && !editingEventId) {
+        closeAndResetForm();
+      } else {
+        openCreateForm(selectedDateStr);
+      }
     });
+
+    document.getElementById("btnAddOnSelectedDay").addEventListener("click", () => {
+      openCreateForm(selectedDateStr);
+    });
+
+    document.getElementById("btnToggleCalendar").addEventListener("click", () => {
+      calendarSection.classList.toggle("hidden");
+    });
+
+    document.getElementById("btnCancelForm").addEventListener("click", closeAndResetForm);
 
     document.getElementById("btnToggleGuide").addEventListener("click", () => {
       guideCard.classList.toggle("hidden");
     });
 
     document.getElementById("btnShareApp").addEventListener("click", () => {
-      const text = encodeURIComponent("Ecco il nostro Calendario Tanzillo Family per vedere e aggiungere le date importanti: " + window.location.href);
+      const text = encodeURIComponent(
+        "Ciao! Ecco il nostro *Calendario Tanzillo Family* per compleanni e date importanti: " + window.location.href
+      );
       window.open("https://wa.me/?text=" + text, "_blank", "noopener");
     });
 
-    function getCountdownBadge(dateStr) {
-      if (!dateStr) return "";
+    document.getElementById("btnPrevMonth").addEventListener("click", () => {
+      viewMonth -= 1;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear -= 1;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById("btnNextMonth").addEventListener("click", () => {
+      viewMonth += 1;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear += 1;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById("btnTodayMonth").addEventListener("click", () => {
+      const t = new Date();
+      t.setHours(0, 0, 0, 0);
+      viewYear = t.getFullYear();
+      viewMonth = t.getMonth();
+      selectedDateStr = toIsoDate(t);
+      renderCalendar();
+    });
+
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        quickFilter = btn.dataset.quick;
+        renderEventsList();
+      });
+    });
+
+    function computeNextOccurrence(ev) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const target = new Date(y, m - 1, d);
-      target.setHours(0, 0, 0, 0);
-      const diffDays = Math.round((target - today) / 86400000);
 
-      if (diffDays === 0) return `<span class="badge badge-now">OGGI!</span>`;
+      const [origY, origM, origD] = (ev.date || "").split("-").map(Number);
+      const isRecurring = Boolean(ev.recurring);
+
+      let target = new Date(origY, (origM || 1) - 1, origD || 1);
+      target.setHours(0, 0, 0, 0);
+
+      if (isRecurring) {
+        target = new Date(today.getFullYear(), (origM || 1) - 1, origD || 1);
+        target.setHours(0, 0, 0, 0);
+        if (target < today) {
+          target = new Date(today.getFullYear() + 1, (origM || 1) - 1, origD || 1);
+          target.setHours(0, 0, 0, 0);
+        }
+      }
+
+      const diffDays = Math.round((target - today) / 86400000);
+      const nextIsoDate = toIsoDate(target);
+
+      let ageText = "";
+      if (ev.category === "Compleanno" && origY && origY > 1900 && origY <= target.getFullYear()) {
+        const age = target.getFullYear() - origY;
+        if (age > 0 && age < 130) {
+          ageText = `Compie ${age} ann${age === 1 ? "o" : "i"}`;
+        }
+      }
+
+      return { diffDays, nextIsoDate, ageText, isRecurring };
+    }
+
+    function getEventsForCalendarDay(isoDayStr) {
+      const [y, m, d] = isoDayStr.split("-").map(Number);
+      const matches = [];
+
+      allEvents.forEach(ev => {
+        const [origY, origM, origD] = (ev.date || "").split("-").map(Number);
+        const isRecurring = Boolean(ev.recurring);
+
+        const sameExactDay = ev.date === isoDayStr;
+        const sameAnnualDay = isRecurring && origM === m && origD === d;
+
+        if (sameExactDay || sameAnnualDay) {
+          let ageText = "";
+          if (ev.category === "Compleanno" && origY && origY > 1900 && origY <= y) {
+            const age = y - origY;
+            if (age > 0 && age < 130) {
+              ageText = `Compie ${age} ann${age === 1 ? "o" : "i"}`;
+            }
+          }
+          matches.push({
+            ev,
+            info: {
+              nextIsoDate: isoDayStr,
+              ageText,
+              isRecurring,
+              diffDays: Math.round((parseIsoLocal(isoDayStr) - nowDate) / 86400000)
+            }
+          });
+        }
+      });
+
+      return matches;
+    }
+
+    function getCountdownBadge(diffDays) {
+      if (diffDays === 0) return `<span class="badge badge-now">🎉 OGGI!</span>`;
       if (diffDays === 1) return `<span class="badge badge-soon">Domani</span>`;
       if (diffDays > 1 && diffDays <= 7) return `<span class="badge badge-soon">Tra ${diffDays} giorni</span>`;
       if (diffDays > 7) return `<span class="badge">Tra ${diffDays} giorni</span>`;
-      return `<span class="badge" style="background:#f1f5f9;color:#64748b;">Passato</span>`;
+      return `<span class="badge badge-past">Passato</span>`;
     }
 
-    function formatItalianDate(dateStr) {
-      if (!dateStr) return "";
-      const [y, m, d] = dateStr.split("-");
-      return `${d}/${m}/${y}`;
-    }
-
-    function downloadIcs(ev) {
-      const cleanDate = (ev.date || "").replaceAll("-", "");
+    function downloadIcs(ev, info) {
+      const cleanDate = info.nextIsoDate.replaceAll("-", "");
       const dtStart = ev.time
         ? `${cleanDate}T${ev.time.replace(":", "")}00`
         : cleanDate;
-      const icsContent = [
+
+      const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Calendario Tanzillo Family//IT",
         "BEGIN:VEVENT",
-        `UID:${ev.id}@tanzillofamily`,
-        ev.time ? `DTSTART:${dtStart}` : `DTSTART;VALUE=DATE:${dtStart}`,
-        `SUMMARY:${ev.title}`,
-        `DESCRIPTION:${(ev.notes || ev.category || "").replace(/\n/g, " ")}`,
+        `UID:${ev.id}-${cleanDate}@tanzillofamily`,
+        ev.time ? `DTSTART:${dtStart}` : `DTSTART;VALUE=DATE:${cleanDate}`,
+        `SUMMARY:${ev.title}${info.ageText ? " (" + info.ageText + ")" : ""}`,
+        `DESCRIPTION:${(ev.notes || ev.category || "").replace(/\r?\n/g, " ")}`
+      ];
+
+      if (info.isRecurring) lines.push("RRULE:FREQ=YEARLY");
+
+      lines.push(
         "BEGIN:VALARM",
         "TRIGGER:-P1D",
         "ACTION:DISPLAY",
@@ -351,9 +939,9 @@
         "END:VALARM",
         "END:VEVENT",
         "END:VCALENDAR"
-      ].join("\r\n");
+      );
 
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -362,13 +950,151 @@
       URL.revokeObjectURL(url);
     }
 
-    function renderEvents() {
+    function buildEventCard(ev, info) {
+      const color = categoryColors[ev.category] || "#2563eb";
+      const div = document.createElement("div");
+      div.className = "event-item";
+      div.style.borderLeftColor = color;
+
+      const waMsg = encodeURIComponent(
+        `📅 *${ev.title}*${info.ageText ? " (" + info.ageText + ")" : ""}\nData: ${formatItalianDate(info.nextIsoDate)}${ev.time ? " alle " + ev.time : ""}\nCategoria: ${ev.category || "Evento"}${info.isRecurring ? " (annuale)" : ""}${ev.notes ? "\nNote: " + ev.notes : ""}${ev.author ? "\nAggiunto da: " + ev.author : ""}`
+      );
+
+      div.innerHTML = `
+        <div class="event-top">
+          <div class="badge-group">
+            <span class="badge" style="background:${color}18; color:${color};">${ev.category || "Evento"}</span>
+            ${info.isRecurring ? `<span class="badge badge-recurring">🔁 Ogni anno</span>` : ""}
+          </div>
+          ${getCountdownBadge(info.diffDays)}
+        </div>
+        <div class="event-title">${ev.title}</div>
+        <div class="event-meta">
+          📆 <strong>${formatItalianDate(info.nextIsoDate)}</strong>${ev.time ? ` · ⏰ <strong>${ev.time}</strong>` : ""}
+          ${ev.author ? ` · 👤 ${ev.author}` : ""}
+          ${info.ageText ? `<br><span class="milestone-pill">🎂 ${info.ageText}</span>` : ""}
+          ${ev.notes ? `<br>📝 ${ev.notes}` : ""}
+        </div>
+        <div class="event-actions">
+          <button type="button" class="btn-edit btn-ed">✏️ Modifica</button>
+          <button type="button" class="btn-soft btn-ics">🔔 Promemoria</button>
+          <a class="btn btn-wa" href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+          <button type="button" class="btn-danger btn-del">Elimina</button>
+        </div>
+      `;
+
+      div.querySelector(".btn-ed").addEventListener("click", () => openEditForm(ev));
+      div.querySelector(".btn-ics").addEventListener("click", () => downloadIcs(ev, info));
+      div.querySelector(".btn-del").addEventListener("click", async () => {
+        if (confirm(`Vuoi eliminare "${ev.title}" dal calendario di famiglia?`)) {
+          if (editingEventId === ev.id) closeAndResetForm();
+          await deleteDoc(doc(db, "events", ev.id));
+        }
+      });
+
+      return div;
+    }
+
+    function renderSelectedDayPanel() {
+      const selDateObj = parseIsoLocal(selectedDateStr);
+      const formattedLong = selDateObj.toLocaleDateString("it-IT", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      selectedDayTitle.textContent = formattedLong.charAt(0).toUpperCase() + formattedLong.slice(1);
+
+      const dayItems = getEventsForCalendarDay(selectedDateStr);
+      selectedDayEvents.innerHTML = "";
+
+      if (dayItems.length === 0) {
+        selectedDayEvents.innerHTML = `<p style="color:var(--muted); margin:6px 0 0; font-size:0.94rem;">Nessun evento o compleanno in questo giorno.</p>`;
+        return;
+      }
+
+      dayItems.forEach(({ ev, info }) => {
+        selectedDayEvents.appendChild(buildEventCard(ev, info));
+      });
+    }
+
+    function renderCalendar() {
+      const monthDate = new Date(viewYear, viewMonth, 1);
+      calMonthLabel.textContent = monthDate.toLocaleDateString("it-IT", {
+        month: "long",
+        year: "numeric"
+      });
+
+      const firstWeekday = (monthDate.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayIso = toIsoDate(nowDate);
+
+      calGrid.innerHTML = "";
+
+      for (let i = 0; i < firstWeekday; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "cal-day empty";
+        calGrid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(viewMonth + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const isoDay = `${viewYear}-${mm}-${dd}`;
+
+        const dayItems = getEventsForCalendarDay(isoDay);
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cal-day";
+        if (isoDay === todayIso) cell.classList.add("today");
+        if (isoDay === selectedDateStr) cell.classList.add("selected");
+
+        const dotsHtml = dayItems.slice(0, 4).map(({ ev }) => {
+          const c = categoryColors[ev.category] || "#2563eb";
+          return `<span class="dot" style="background:${c};"></span>`;
+        }).join("");
+
+        cell.innerHTML = `
+          <span class="day-num">${day}</span>
+          <span class="dots">${dotsHtml}</span>
+        `;
+
+        cell.addEventListener("click", () => {
+          selectedDateStr = isoDay;
+          renderCalendar();
+        });
+
+        calGrid.appendChild(cell);
+      }
+
+      renderSelectedDayPanel();
+    }
+
+    function renderEventsList() {
       const term = (searchInput.value || "").trim().toLowerCase();
       const cat = filterCategory.value;
 
-      const filtered = allEvents.filter(ev => {
+      const enriched = allEvents.map(ev => ({
+        ev,
+        info: computeNextOccurrence(ev)
+      }));
+
+      enriched.sort((a, b) => {
+        const aFuture = a.info.diffDays >= 0;
+        const bFuture = b.info.diffDays >= 0;
+        if (aFuture && !bFuture) return -1;
+        if (!aFuture && bFuture) return 1;
+        if (aFuture && bFuture) return a.info.diffDays - b.info.diffDays;
+        return b.info.diffDays - a.info.diffDays;
+      });
+
+      const filtered = enriched.filter(({ ev, info }) => {
+        if (quickFilter === "BIRTHDAYS" && ev.category !== "Compleanno") return false;
+        if (quickFilter === "UPCOMING_30" && (info.diffDays < 0 || info.diffDays > 30)) return false;
+
         const matchesCat = cat === "ALL" || ev.category === cat;
-        const haystack = `${ev.title || ""} ${ev.author || ""} ${ev.notes || ""} ${ev.category || ""}`.toLowerCase();
+        const haystack = `${ev.title || ""} ${ev.author || ""} ${ev.notes || ""} ${ev.category || ""} ${info.ageText}`.toLowerCase();
         const matchesTerm = !term || haystack.includes(term);
         return matchesCat && matchesTerm;
       });
@@ -376,87 +1102,67 @@
       if (filtered.length === 0) {
         eventsList.innerHTML = `
           <div class="card" style="text-align:center; color:#475569;">
-            Nessun evento trovato. Clicca su <strong>+ Aggiungi una data</strong> per inserirne uno!
+            Nessun evento trovato con i filtri attivi.
           </div>`;
         return;
       }
 
       eventsList.innerHTML = "";
-      filtered.forEach(ev => {
-        const color = categoryColors[ev.category] || "#2563eb";
-        const div = document.createElement("div");
-        div.className = "event-item";
-        div.style.borderLeftColor = color;
-
-        const waMsg = encodeURIComponent(
-          `📅 *${ev.title}*\nQuando: ${formatItalianDate(ev.date)}${ev.time ? " alle " + ev.time : ""}\nCategoria: ${ev.category || "Evento"}${ev.notes ? "\nNote: " + ev.notes : ""}${ev.author ? "\nAggiunto da: " + ev.author : ""}`
-        );
-
-        div.innerHTML = `
-          <div class="event-top">
-            <span class="badge" style="background:${color}18; color:${color};">${ev.category || "Evento"}</span>
-            ${getCountdownBadge(ev.date)}
-          </div>
-          <div class="event-title">${ev.title}</div>
-          <div class="event-meta">
-            📆 <strong>${formatItalianDate(ev.date)}</strong>${ev.time ? ` · ⏰ <strong>${ev.time}</strong>` : ""}
-            ${ev.author ? ` · 👤 ${ev.author}` : ""}
-            ${ev.notes ? `<br>📝 ${ev.notes}` : ""}
-          </div>
-          <div class="event-actions">
-            <button type="button" class="btn-soft btn-ics">🔔 Promemoria calendario</button>
-            <a class="btn btn-wa" href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener">Invia su WhatsApp</a>
-            <button type="button" class="btn-danger btn-del">Elimina</button>
-          </div>
-        `;
-
-        div.querySelector(".btn-ics").addEventListener("click", () => downloadIcs(ev));
-        div.querySelector(".btn-del").addEventListener("click", async () => {
-          if (confirm(`Vuoi eliminare "${ev.title}"?`)) {
-            await deleteDoc(doc(db, "events", ev.id));
-          }
-        });
-
-        eventsList.appendChild(div);
+      filtered.forEach(({ ev, info }) => {
+        eventsList.appendChild(buildEventCard(ev, info));
       });
     }
 
     eventForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const title = document.getElementById("title").value.trim();
-      const date = document.getElementById("date").value;
-      const time = document.getElementById("time").value;
-      const category = document.getElementById("category").value;
-      const author = document.getElementById("author").value.trim();
-      const notes = document.getElementById("notes").value.trim();
+      const title = titleInput.value.trim();
+      const category = categorySelect.value;
+      const date = dateInput.value;
+      const recurring = recurringCheckbox.checked;
+      const time = timeInput.value;
+      const author = authorInput.value.trim();
+      const notes = notesInput.value.trim();
 
       if (!title || !date) return;
 
+      const payload = {
+        title,
+        category,
+        date,
+        recurring,
+        time,
+        author,
+        notes
+      };
+
       try {
-        await addDoc(eventsCol, {
-          title,
-          date,
-          time,
-          category,
-          author,
-          notes,
-          createdAt: Date.now()
-        });
-        eventForm.reset();
-        formCard.classList.add("hidden");
+        if (editingEventId) {
+          await updateDoc(doc(db, "events", editingEventId), payload);
+        } else {
+          await addDoc(eventsCol, {
+            ...payload,
+            createdAt: Date.now()
+          });
+        }
+        selectedDateStr = date;
+        const parsed = parseIsoLocal(date);
+        viewYear = parsed.getFullYear();
+        viewMonth = parsed.getMonth();
+
+        closeAndResetForm();
       } catch (err) {
         alert("Errore durante il salvataggio: " + err.message);
       }
     });
 
-    searchInput.addEventListener("input", renderEvents);
-    filterCategory.addEventListener("change", renderEvents);
+    searchInput.addEventListener("input", renderEventsList);
+    filterCategory.addEventListener("change", renderEventsList);
 
-    const q = query(eventsCol, orderBy("date", "asc"));
-    onSnapshot(q, (snapshot) => {
+    onSnapshot(eventsCol, (snapshot) => {
       allEvents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      statusBox.textContent = `Calendario sincronizzato in tempo reale · ${allEvents.length} event${allEvents.length === 1 ? "o" : "i"}`;
-      renderEvents();
+      statusBox.textContent = `✓ Sincronizzato in tempo reale · ${allEvents.length} appuntament${allEvents.length === 1 ? "o" : "i"} in famiglia`;
+      renderCalendar();
+      renderEventsList();
     }, (error) => {
       statusBox.textContent = "Impossibile caricare gli eventi: controlla le regole di Firestore.";
       console.error(error);
