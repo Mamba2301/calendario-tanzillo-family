@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario Tanzillo Family</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='63' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563eb'/%3E%3Ctext x='90' y='112' font-family='Arial,sans-serif' font-size='76' font-weight='bold' fill='white' text-anchor='middle'%3ETF%3C/text%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button, .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active, .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #16a34a; color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-wa { background: #15803d; color: #fff; font-size: 0.9rem; padding: 9px 12px; }
+    .btn-soft { background: #e2e8f0; color: #0f172a; font-size: 0.9rem; padding: 9px 12px; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; font-size: 0.85rem; padding: 8px 10px; }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .hidden { display: none !important; }
+
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar input {
+      flex: 1 1 200px;
+    }
+
+    .event-item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-left: 6px solid #2563eb;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .badge-now { background: #dcfce7; color: #15803d; }
+    .badge-soon { background: #fef3c7; color: #b45309; }
+    .event-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .event-meta {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+    .guide-box ol {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    .guide-box li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Calendario Tanzillo Family</h1>
+      <p>Tutte le date importanti della famiglia in un unico posto, sempre aggiornate.</p>
+      <div class="top-actions">
+        <button id="btnToggleForm" class="btn-primary">+ Aggiungi una data</button>
+        <button id="btnShareApp" class="btn-light">Invia Link su WhatsApp</button>
+        <button id="btnToggleGuide" class="btn-light">Salva su Telefono</button>
+      </div>
+    </header>
+
+    <section id="guideCard" class="card guide-box hidden">
+      <h2 style="margin-top:0; font-size:1.15rem;">Come mettere l'icona sul telefono</h2>
+      <p><strong>Su iPhone (Safari):</strong></p>
+      <ol>
+        <li>Apri questo link in <strong>Safari</strong>.</li>
+        <li>Tocca il tasto <strong>Condividi</strong> (quadrato con la freccia in su).</li>
+        <li>Scorri e tocca <strong>Aggiungi alla schermata Home</strong> → <strong>Aggiungi</strong>.</li>
+      </ol>
+      <p style="margin-top:12px;"><strong>Su Android (Chrome):</strong></p>
+      <ol>
+        <li>Tocca i <strong>tre puntini</strong> in alto a destra.</li>
+        <li>Seleziona <strong>Aggiungi a schermata Home</strong> → <strong>Installa</strong> o <strong>Aggiungi</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="formCard" class="card hidden">
+      <h2 style="margin-top:0; font-size:1.2rem;">Nuovo evento di famiglia</h2>
+      <form id="eventForm">
+        <div class="field">
+          <label for="title">1. Cosa succede? *</label>
+          <input id="title" type="text" required placeholder="Es. Compleanno Nonna, Pranzo in famiglia..." />
+        </div>
+        <div class="field">
+          <label for="date">2. Quando? (Data) *</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="time">3. A che ora? (facoltativo)</label>
+          <input id="time" type="time" />
+        </div>
+        <div class="field">
+          <label for="category">4. Che tipo di evento è?</label>
+          <select id="category">
+            <option value="Compleanno">Compleanno</option>
+            <option value="Ricorrenza">Ricorrenza</option>
+            <option value="Visita Medica">Visita Medica</option>
+            <option value="Viaggio / Gita">Viaggio / Gita</option>
+            <option value="Pranzo / Cena">Pranzo / Cena</option>
+            <option value="Altro">Altro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="author">5. Chi lo aggiunge?</label>
+          <input id="author" type="text" placeholder="Es. Alessandra, Mamma, Papà..." />
+        </div>
+        <div class="field">
+          <label for="notes">6. Note o dettagli (facoltativo)</label>
+          <textarea id="notes" rows="2" placeholder="Es. Portare la torta, appuntamento alle 10..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn-primary">Salva evento</button>
+          <button type="button" id="btnCancelForm" class="btn-soft">Annulla</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="statusBox" class="status-msg">Connessione al calendario di famiglia in corso...</div>
+
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Cerca un evento o un nome..." />
+      <select id="filterCategory" style="max-width:210px;">
+        <option value="ALL">Tutte le categorie</option>
+        <option value="Compleanno">Compleanno</option>
+        <option value="Ricorrenza">Ricorrenza</option>
+        <option value="Visita Medica">Visita Medica</option>
+        <option value="Viaggio / Gita">Viaggio / Gita</option>
+        <option value="Pranzo / Cena">Pranzo / Cena</option>
+        <option value="Altro">Altro</option>
+      </select>
+    </div>
+
+    <div id="eventsList"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyByKgp8Xsjrwy1pOeDrB0cGq2hs2gFJDTI",
+      authDomain: "calendario-tanzillo-family.firebaseapp.com",
+      projectId: "calendario-tanzillo-family",
+      storageBucket: "calendario-tanzillo-family.firebasestorage.app",
+      messagingSenderId: "220794877220",
+      appId: "1:220794877220:web:74bf6b2af828c281cc2fb1",
+      measurementId: "G-WWV688KHWH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const eventsCol = collection(db, "events");
+
+    const categoryColors = {
+      "Compleanno": "#e11d48",
+      "Ricorrenza": "#9333ea",
+      "Visita Medica": "#0284c7",
+      "Viaggio / Gita": "#0d9488",
+      "Pranzo / Cena": "#d97706",
+      "Altro": "#475569"
+    };
+
+    let allEvents = [];
+
+    const statusBox = document.getElementById("statusBox");
+    const eventsList = document.getElementById("eventsList");
+    const formCard = document.getElementById("formCard");
+    const guideCard = document.getElementById("guideCard");
+    const eventForm = document.getElementById("eventForm");
+    const searchInput = document.getElementById("searchInput");
+    const filterCategory = document.getElementById("filterCategory");
+
+    document.getElementById("btnToggleForm").addEventListener("click", () => {
+      formCard.classList.toggle("hidden");
+      if (!formCard.classList.contains("hidden")) {
+        document.getElementById("title").focus();
+      }
+    });
+
+    document.getElementById("btnCancelForm").addEventListener("click", () => {
+      eventForm.reset();
+      formCard.classList.add("hidden");
+    });
+
+    document.getElementById("btnToggleGuide").addEventListener("click", () => {
+      guideCard.classList.toggle("hidden");
+    });
+
+    document.getElementById("btnShareApp").addEventListener("click", () => {
+      const text = encodeURIComponent("Ecco il nostro Calendario Tanzillo Family per vedere e aggiungere le date importanti: " + window.location.href);
+      window.open("https://wa.me/?text=" + text, "_blank", "noopener");
+    });
+
+    function getCountdownBadge(dateStr) {
+      if (!dateStr) return "";
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const target = new Date(y, m - 1, d);
+      target.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((target - today) / 86400000);
+
+      if (diffDays === 0) return `<span class="badge badge-now">OGGI!</span>`;
+      if (diffDays === 1) return `<span class="badge badge-soon">Domani</span>`;
+      if (diffDays > 1 && diffDays <= 7) return `<span class="badge badge-soon">Tra ${diffDays} giorni</span>`;
+      if (diffDays > 7) return `<span class="badge">Tra ${diffDays} giorni</span>`;
+      return `<span class="badge" style="background:#f1f5f9;color:#64748b;">Passato</span>`;
+    }
+
+    function formatItalianDate(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function downloadIcs(ev) {
+      const cleanDate = (ev.date || "").replaceAll("-", "");
+      const dtStart = ev.time
+        ? `${cleanDate}T${ev.time.replace(":", "")}00`
+        : cleanDate;
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Calendario Tanzillo Family//IT",
+        "BEGIN:VEVENT",
+        `UID:${ev.id}@tanzillofamily`,
+        ev.time ? `DTSTART:${dtStart}` : `DTSTART;VALUE=DATE:${dtStart}`,
+        `SUMMARY:${ev.title}`,
+        `DESCRIPTION:${(ev.notes || ev.category || "").replace(/\n/g, " ")}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Domani: ${ev.title}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(ev.title || "evento").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderEvents() {
+      const term = (searchInput.value || "").trim().toLowerCase();
+      const cat = filterCategory.value;
+
+      const filtered = allEvents.filter(ev => {
+        const matchesCat = cat === "ALL" || ev.category === cat;
+        const haystack = `${ev.title || ""} ${ev.author || ""} ${ev.notes || ""} ${ev.category || ""}`.toLowerCase();
+        const matchesTerm = !term || haystack.includes(term);
+        return matchesCat && matchesTerm;
+      });
+
+      if (filtered.length === 0) {
+        eventsList.innerHTML = `
+          <div class="card" style="text-align:center; color:#475569;">
+            Nessun evento trovato. Clicca su <strong>+ Aggiungi una data</strong> per inserirne uno!
+          </div>`;
+        return;
+      }
+
+      eventsList.innerHTML = "";
+      filtered.forEach(ev => {
+        const color = categoryColors[ev.category] || "#2563eb";
+        const div = document.createElement("div");
+        div.className = "event-item";
+        div.style.borderLeftColor = color;
+
+        const waMsg = encodeURIComponent(
+          `📅 *${ev.title}*\nQuando: ${formatItalianDate(ev.date)}${ev.time ? " alle " + ev.time : ""}\nCategoria: ${ev.category || "Evento"}${ev.notes ? "\nNote: " + ev.notes : ""}${ev.author ? "\nAggiunto da: " + ev.author : ""}`
+        );
+
+        div.innerHTML = `
+          <div class="event-top">
+            <span class="badge" style="background:${color}18; color:${color};">${ev.category || "Evento"}</span>
+            ${getCountdownBadge(ev.date)}
+          </div>
+          <div class="event-title">${ev.title}</div>
+          <div class="event-meta">
+            📆 <strong>${formatItalianDate(ev.date)}</strong>${ev.time ? ` · ⏰ <strong>${ev.time}</strong>` : ""}
+            ${ev.author ? ` · 👤 ${ev.author}` : ""}
+            ${ev.notes ? `<br>📝 ${ev.notes}` : ""}
+          </div>
+          <div class="event-actions">
+            <button type="button" class="btn-soft btn-ics">🔔 Promemoria calendario</button>
+            <a class="btn btn-wa" href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+            <button type="button" class="btn-danger btn-del">Elimina</button>
+          </div>
+        `;
+
+        div.querySelector(".btn-ics").addEventListener("click", () => downloadIcs(ev));
+        div.querySelector(".btn-del").addEventListener("click", async () => {
+          if (confirm(`Vuoi eliminare "${ev.title}"?`)) {
+            await deleteDoc(doc(db, "events", ev.id));
+          }
+        });
+
+        eventsList.appendChild(div);
+      });
+    }
+
+    eventForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("title").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const category = document.getElementById("category").value;
+      const author = document.getElementById("author").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!title || !date) return;
+
+      try {
+        await addDoc(eventsCol, {
+          title,
+          date,
+          time,
+          category,
+          author,
+          notes,
+          createdAt: Date.now()
+        });
+        eventForm.reset();
+        formCard.classList.add("hidden");
+      } catch (err) {
+        alert("Errore durante il salvataggio: " + err.message);
+      }
+    });
+
+    searchInput.addEventListener("input", renderEvents);
+    filterCategory.addEventListener("change", renderEvents);
+
+    const q = query(eventsCol, orderBy("date", "asc"));
+    onSnapshot(q, (snapshot) => {
+      allEvents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      statusBox.textContent = `Calendario sincronizzato in tempo reale · ${allEvents.length} event${allEvents.length === 1 ? "o" : "i"}`;
+      renderEvents();
+    }, (error) => {
+      statusBox.textContent = "Impossibile caricare gli eventi: controlla le regole di Firestore.";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
